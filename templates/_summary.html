@@ -1,0 +1,13 @@
+<section class="metric-grid" aria-label="Estimate summary">
+  <div class="metric"><p>Tax liability</p><strong>{{ result.liability | lkr }}</strong></div>
+  <div class="metric"><p>Effective rate</p><strong>{{ '%g' | format(result.effective_rate) }}%</strong></div>
+  <div class="metric"><p>Estimated take-home</p><strong>{{ result.take_home | lkr }}</strong></div>
+</section>
+<section class="card">
+  <h2>Withholding reconciliation</h2>
+  <dl class="ledger">
+    <div><dt>Total withheld</dt><dd>{{ result.withheld | lkr }}</dd></div>
+    <div><dt>Liability minus withholding</dt><dd>{{ result.difference | lkr }}</dd></div>
+    <div class="reconciliation"><dt>{{ result.status }}</dt><dd>{{ result.reconciliation_amount | lkr }}</dd></div>
+  </dl>
+</section>

@@ -1,0 +1,27 @@
+<section class="card">
+  <h2>Calculation breakdown</h2>
+  <dl class="ledger">
+    <div><dt>Employment plus bank interest</dt><dd>{{ result.ordinary_income | lkr }}</dd></div>
+    <div><dt>Personal relief applied (up to {{ result.personal_relief | lkr }})</dt><dd>{{ result.relief_applied | lkr }}</dd></div>
+    <div><dt>Ordinary income after relief</dt><dd>{{ result.taxable_ordinary | lkr }}</dd></div>
+  </dl>
+  <div class="table-scroll">
+    <table>
+      <caption>Ordinary income tax slabs</caption>
+      <thead><tr><th scope="col">Band</th><th scope="col">Taxed in band</th><th scope="col">Rate</th><th scope="col">Tax</th></tr></thead>
+      <tbody>
+        {% for row in result.slabs %}
+          <tr>
+            <th scope="row">{% if row.width is none %}Balance{% elif loop.first %}First {{ row.width | lkr }}{% else %}Next {{ row.width | lkr }}{% endif %}</th>
+            <td>{{ row.taxable | lkr }}</td><td>{{ '%g' | format(row.rate) }}%</td><td>{{ row.tax | lkr }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <dl class="ledger">
+    <div><dt>Ordinary income tax</dt><dd>{{ result.ordinary_tax | lkr }}</dd></div>
+    <div><dt>Freelance tax at {{ '%g' | format(result.freelance_rate) }}%</dt><dd>{{ result.freelance_tax | lkr }}</dd></div>
+    <div><dt>Total tax liability</dt><dd>{{ result.liability | lkr }}</dd></div>
+  </dl>
+</section>

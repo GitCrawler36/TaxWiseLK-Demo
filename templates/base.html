@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TaxWise LK{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar no-print">
+    <div class="shell topbar-inner">
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true">TW</span> TaxWise LK</a>
+      <nav aria-label="Main navigation">
+        {% if g.user %}
+          {% if g.user.role == 'user' %}
+            {% for endpoint, label in [('home', 'Assessments'), ('comparison', 'Compare'), ('security_page', 'Security')] %}
+              <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+          {% endif %}
+          <a href="{{ url_for('audit_page') }}"{% if request.endpoint == 'audit_page' %} aria-current="page"{% endif %}>Audit log</a>
+          <form method="post" action="{{ url_for('logout') }}">
+            {% include "_csrf.html" %}
+            <button type="submit" class="nav-button">Sign out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}"{% if request.endpoint == 'login' %} aria-current="page"{% endif %}>Sign in</a>
+          <a href="{{ url_for('register') }}"{% if request.endpoint == 'register' %} aria-current="page"{% endif %}>Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell main">
+    {% for message in get_flashed_messages() %}
+      <p class="notice no-print" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer no-print">TaxWise LK · University cybersecurity demo · Use fictional data only</footer>
+</body>
+</html>

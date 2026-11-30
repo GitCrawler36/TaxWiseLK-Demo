@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Register' if registering else 'Sign in' }} · TaxWise LK{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <section class="hero auth-intro">
+    <span class="eyebrow">Sri Lanka · Personal income tax</span>
+    <h1>Find your tax position</h1>
+    <p>Estimate your annual income tax, check it against withholding, and see how it changes across scenarios.</p>
+    <p class="auth-note">This university demo uses fictional data. Estimates are for demonstration only.</p>
+  </section>
+  <section class="card auth-card">
+    <h2>{{ 'Create a demo account' if registering else 'Sign in' }}</h2>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" class="form-stack">
+      {% include "_csrf.html" %}
+      {% if registering %}
+        <label for="full_name">Fictional full name<input id="full_name" name="full_name" autocomplete="off" required maxlength="100" value="{{ request.form.get('full_name', '') }}"></label>
+      {% endif %}
+      <label for="email">Demo email<input id="email" name="email" type="email" autocomplete="username" required maxlength="254" value="{{ request.form.get('email', '') }}" placeholder="you@example.com"></label>
+      <label for="password">Password<input id="password" name="password" type="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" required maxlength="128"{% if registering %} minlength="12" aria-describedby="password-note"{% endif %}></label>
+      {% if registering %}
+        <small id="password-note">Use 12 to 128 characters.</small>
+        <fieldset>
+          <legend>Optional fictional identifiers</legend>
+          <div class="source-fields">
+            <label for="nic">NIC<input id="nic" name="nic" autocomplete="off" maxlength="12" placeholder="000000000V"></label>
+            <label for="tin">TIN<input id="tin" name="tin" autocomplete="off" maxlength="9" inputmode="numeric" placeholder="000000000"></label>
+          </div>
+          <small>These profile fields are encrypted when saved.</small>
+        </fieldset>
+      {% endif %}
+      <button type="submit">{{ 'Create account' if registering else 'Sign in' }}</button>
+    </form>
+    {% if registering %}
+      <p class="muted">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+    {% else %}
+      <p class="muted">New to TaxWise LK? <a href="{{ url_for('register') }}">Create a demo account</a></p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

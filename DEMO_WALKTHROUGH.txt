@@ -1,0 +1,126 @@
+TAXWISE LK
+Team demo walkthrough
+
+Estimate only, not tax advice. All people, identifiers, and figures below
+are fictional. Use a disposable demo password and keep AI_PROVIDER=none.
+
+1. START THE APP
+
+Open PowerShell in the folder containing app.py. On a fresh checkout, create a virtual
+environment and install the dependencies with Python 3.11 or later:
+
+  python -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Start the app:
+
+  $env:AI_PROVIDER = 'none'
+  .\.venv\Scripts\python.exe app.py
+
+Keep that PowerShell window open and visit http://127.0.0.1:5000 in your
+browser. If the app is already running, open the address directly. Each
+teammate can run their own copy locally.
+
+2. REGISTER AND SIGN IN
+
+  Fictional full name    Demo Applicant
+  Demo email             demo.applicant@example.com
+  Demo password          TaxWise-Demo-Only-2026!
+  NIC                    000000000V
+  TIN                    000000000
+
+Select Register, enter the values, then sign in with the email and password.
+If that email is already registered on a shared copy, change the email
+to another example.com address and use the new address in step 4.
+
+3. CREATE AN ASSESSMENT
+
+Open Assessments, then New assessment. Enter these annual LKR amounts:
+
+  Label                            Salary and savings
+  Year of assessment               2025/26
+  Employment income                2400000
+  APIT withheld                    30000
+  Bank interest                    300000
+  AIT withheld                     15000
+  Foreign-currency freelance       0
+  Freelance tax withheld           0
+
+Select Calculate estimate. Check these figures:
+
+  Ordinary income                  LKR 2,700,000
+  Personal relief applied          LKR 1,800,000
+  Ordinary income after relief     LKR   900,000
+  Tax liability                    LKR    54,000
+  Total withheld                   LKR    45,000
+  Balance payable                  LKR     9,000
+  Effective rate                   2%
+  Estimated take-home              LKR 2,646,000
+
+The slab table shows LKR 900,000 taxed in the first band at 6%. The results
+page also shows a plain-language explanation and the estimate notice.
+
+4. ASK A QUESTION AND CHECK REDACTION
+
+Paste this into Ask a question and select Get an explanation:
+
+  Why is there a balance payable? Demo Applicant, 000000000V, 000000000, 000 000 0000, demo.applicant@example.com.
+
+The answer should say that LKR 54,000 was due, LKR 45,000 was withheld,
+and the remaining balance is LKR 9,000. Immediately open Security.
+The page should show Offline mode and the original question. Scroll to the
+end of the redacted payload to find [NAME], [NIC], [TIN], [PHONE], and
+[EMAIL] inside the question data tags. In offline mode the payload is
+prepared locally and the answer comes from the built-in template.
+
+5. COMPARE THREE SCENARIOS
+
+Open Compare. Select 2025/26. Fill the labels and amounts below. Leave
+bank interest and all withholding fields blank for this comparison.
+
+  Field                         Scenario 1       Scenario 2       Scenario 3
+  Label                         Current          Plus freelance   After a raise
+  Employment income             2400000          2400000          3000000
+  Foreign freelance income       0                1000000          0
+
+Select Compare estimates. Check the side-by-side figures:
+
+  Expected result               Current          Plus freelance   After a raise
+  Tax liability                 LKR 36,000       LKR 186,000      LKR 96,000
+  Effective rate                1.5%             5.47%            3.2%
+  Estimated take-home           LKR 2,364,000    LKR 3,214,000    LKR 2,904,000
+
+Read the explanation below the table. The exercise uses a simplified
+flat 15% rate on foreign-currency freelance income.
+
+6. OPEN THE REPORT AND AUDIT LOG
+
+Return to Assessments, open Salary and savings, and select Printable report.
+Check that the report shows the original inputs, calculation steps, and
+the same reconciliation. Use the browser's Print menu to preview or save
+it as a PDF.
+
+Open Audit log. Look for Login, Assessment created, Assessment viewed,
+AI request, Comparison performed, and Report viewed. Sign out when done.
+
+OPTIONAL EXTRA PRACTICE
+
+Refund example
+  Create a new assessment called Refund check. Enter 2400000 employment
+  and 50000 APIT withheld. Leave the other amounts blank. Expect LKR
+  36,000 liability and Refund due of LKR 14,000.
+
+Settled example
+  Create a new assessment called Relief check. Enter 1800000 employment
+  and leave all other amounts blank. Expect LKR 0 liability and Settled.
+
+Admin audit example
+  If the seed script has not been run for this database, run the command
+  below in a second PowerShell window in the folder containing app.py:
+
+    .\.venv\Scripts\python.exe seed.py
+
+  Use the printed password for admin@example.com. The admin audit view
+  shows activity across local accounts as timestamps, user IDs, actions,
+  and object IDs. The seed script also creates demo@example.com with two
+  sample assessments. Keep the generated passwords on your local copy.

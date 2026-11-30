@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Assessment result · TaxWise LK{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <a class="back-link" href="{{ url_for('home') }}">Assessments</a>
+    <h1>{{ row.label }}</h1>
+    <p>Year of assessment {{ result.year }} · Annual income {{ result.total_income | lkr }}</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('report', assessment_id=row.id) }}">Printable report</a>
+</header>
+{% include "_notice.html" %}
+{% include "_summary.html" %}
+{% include "_breakdown.html" %}
+<section class="card explanation">
+  <h2>Plain-language explanation</h2>
+  <p>{{ explanation }}</p>
+</section>
+<section class="card" id="ask">
+  <h2>Ask a question</h2>
+  <form class="form-stack" action="{{ url_for('ask', assessment_id=row.id) }}" method="post">
+    {% include "_csrf.html" %}
+    <label for="question">Question about this estimate
+      <textarea id="question" name="question" maxlength="{{ question_limit }}" rows="3" required placeholder="Why is there a balance payable?"></textarea>
+    </label>
+    <small>Up to {{ question_limit }} characters. Use fictional details only.</small>
+    <button type="submit">Get an explanation</button>
+  </form>
+  {% if row.answer %}
+    <div class="answer"><h3>Latest answer</h3><p>{{ row.answer }}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

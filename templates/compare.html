@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_form.html" import amounts, year_select with context %}
+{% block title %}Compare scenarios · TaxWise LK{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div><h1>Compare scenarios</h1><p>Enter up to three sets of annual amounts in LKR. Leave unused scenarios blank.</p></div>
+</header>
+{% if results %}
+  {% include "_notice.html" %}
+  <section class="card" aria-labelledby="comparison-results">
+    <h2 id="comparison-results">Scenario estimates</h2>
+    <p class="muted">Year of assessment {{ year }}</p>
+    <div class="table-scroll">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Annual estimate</th>
+            {% for label, result in results %}
+              <th scope="col">{{ label }}{% if label != 'Scenario ' ~ loop.index %}<br><small>Scenario {{ loop.index }}</small>{% endif %}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for key, heading in [('liability', 'Tax liability'), ('effective_rate', 'Effective rate'), ('take_home', 'Estimated take-home'), ('ordinary_tax', 'Ordinary income tax'), ('freelance_tax', 'Freelance tax')] %}
+            <tr><th scope="row">{{ heading }}</th>
+              {% for label, result in results %}
+                <td>{% if key == 'effective_rate' %}{{ '%g' | format(result[key]) }}%{% else %}{{ result[key] | lkr }}{% endif %}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card explanation">
+    <h2>What drives the differences</h2>
+    <p>{{ explanation }}</p>
+  </section>
+{% endif %}
+<section class="card">
+  <h2>Scenario inputs</h2>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" class="form-stack">
+    {% include "_csrf.html" %}
+    <div class="year-select">{{ year_select() }}</div>
+    <div class="scenario-grid">
+      {% for index in range(1, 4) %}
+        {% set prefix = 'scenario_' ~ index ~ '_' %}
+        <fieldset class="scenario">
+          <legend>Scenario {{ index }}{% if index > 1 %} <span class="muted">(optional)</span>{% endif %}</legend>
+          <label for="{{ prefix }}label">Label
+            <input id="{{ prefix }}label" name="{{ prefix }}label" maxlength="80"
+                   placeholder="{{ ['Current', 'Plus freelance', 'After a raise'][index - 1] }}"
+                   value="{{ request.form.get(prefix ~ 'label', '') }}">
+          </label>
+          {{ amounts(prefix) }}
+        </fieldset>
+      {% endfor %}
+    </div>
+    <button type="submit">Compare estimates</button>
+  </form>
+</section>
+{% if not results %}{% include "_notice.html" %}{% endif %}
+{% endblock %}

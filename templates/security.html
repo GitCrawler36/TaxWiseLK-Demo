@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Security · TaxWise LK{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div><h1>Security</h1><p>Inspect the original question and redacted payload for your latest explanation request.</p></div>
+</header>
+{% if trace %}
+  <p class="notice"><strong>{{ trace.delivery }}</strong>
+    {% if trace.delivery.startswith('Offline mode') %}
+      <span>The application prepared this payload locally and used the built-in explanation.</span>
+    {% endif %}
+  </p>
+  <div class="trace-grid">
+    <section class="card">
+      <h2>Original question</h2>
+      {% if original %}<pre>{{ original }}</pre>{% else %}<p class="muted">This explanation had no question.</p>{% endif %}
+    </section>
+    <section class="card">
+      <h2>Redacted AI payload</h2>
+      <h3>System instructions</h3>
+      <pre>{{ messages.system }}</pre>
+      <h3>Engine result and question data</h3>
+      <pre>{{ messages.data }}</pre>
+    </section>
+  </div>
+{% else %}
+  <section class="card"><p class="muted">Create an assessment, compare scenarios, or ask a question to see a payload here.</p></section>
+{% endif %}
+{% endblock %}

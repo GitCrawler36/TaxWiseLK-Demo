@@ -1,0 +1,23 @@
+{% macro year_select() %}
+  <label for="year">Year of assessment</label>
+  <select id="year" name="year">
+    {% for year in assessment_years() %}
+      <option value="{{ year }}"{% if request.form.get('year') == year %} selected{% endif %}>{{ year }}</option>
+    {% endfor %}
+  </select>
+{% endmacro %}
+
+{% macro amounts(prefix='') %}
+  {% for income, withheld, source in sources %}
+    <div class="source-fields">
+      <label for="{{ prefix }}{{ income }}">{{ fields[income] }}
+        <input id="{{ prefix }}{{ income }}" name="{{ prefix }}{{ income }}" type="number" min="0"
+               max="999999999999.99" step="0.01" inputmode="decimal" placeholder="0" value="{{ request.form.get(prefix ~ income, '') }}">
+      </label>
+      <label for="{{ prefix }}{{ withheld }}">{{ fields[withheld] }}
+        <input id="{{ prefix }}{{ withheld }}" name="{{ prefix }}{{ withheld }}" type="number" min="0"
+               max="999999999999.99" step="0.01" inputmode="decimal" placeholder="0" value="{{ request.form.get(prefix ~ withheld, '') }}">
+      </label>
+    </div>
+  {% endfor %}
+{% endmacro %}

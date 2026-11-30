@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Assessments · TaxWise LK{% endblock %}
+{% block content %}
+<section class="hero page-heading">
+  <div>
+    <span class="eyebrow">Sri Lanka · Personal income tax</span>
+    <h1>Assessments</h1>
+    <p>Estimate annual income tax and reconcile it with what you’ve already paid through withholding.</p>
+  </div>
+  <a class="button button-light" href="{{ url_for('new_assessment') }}">New assessment</a>
+</section>
+<section class="card">
+  <h2>Saved assessments</h2>
+  {% if entries %}
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Assessment</th><th scope="col">Created (UTC)</th><th scope="col">Report</th></tr></thead>
+        <tbody>
+          {% for entry in entries %}
+            <tr><th scope="row"><a href="{{ url_for('assessment', assessment_id=entry.id) }}">{{ entry.label }}</a></th><td>{{ entry.created_at }}</td><td><a href="{{ url_for('report', assessment_id=entry.id) }}">View report</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">Your saved estimates will appear here after you create an assessment.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Printable report · TaxWise LK{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <a class="back-link no-print" href="{{ url_for('assessment', assessment_id=row.id) }}">Assessment result</a>
+    <h1>Tax estimate report</h1>
+    <p>{{ row.label }} · TaxWise LK · Year of assessment {{ result.year }}</p>
+    <p class="no-print">Use your browser’s Print menu to print this report or save it as PDF.</p>
+  </div>
+</header>
+{% include "_notice.html" %}
+<section class="card">
+  <h2>Annual inputs</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Source</th><th scope="col">Income</th><th scope="col">Tax withheld</th></tr></thead>
+      <tbody>
+        {% for income, withheld, source in sources %}
+          <tr><th scope="row">{{ source }}</th><td>{{ result.inputs[income] | lkr }}</td><td>{{ result.inputs[withheld] | lkr }}</td></tr>
+        {% endfor %}
+        <tr><th scope="row">Total</th><td>{{ result.total_income | lkr }}</td><td>{{ result.withheld | lkr }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% include "_breakdown.html" %}
+{% include "_summary.html" %}
+{% endblock %}

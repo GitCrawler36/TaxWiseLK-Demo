@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_form.html" import amounts, year_select with context %}
+{% block title %}New assessment · TaxWise LK{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div>
+    <a href="{{ url_for('home') }}" class="back-link">Assessments</a>
+    <h1>New assessment</h1>
+    <p>Enter fictional annual amounts in LKR. Blank amounts count as zero.</p>
+  </div>
+</header>
+<section class="card narrow">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form class="form-stack" method="post">
+    {% include "_csrf.html" %}
+    <div class="source-fields">
+      <label for="label">Label <span class="muted">(optional)</span>
+        <input id="label" name="label" maxlength="80" placeholder="Current income" value="{{ request.form.get('label', '') }}">
+      </label>
+      <div>{{ year_select() }}</div>
+    </div>
+    <fieldset>
+      <legend>Annual income and withholding</legend>
+      {{ amounts() }}
+    </fieldset>
+    <button type="submit">Calculate estimate</button>
+  </form>
+</section>
+{% include "_notice.html" %}
+{% endblock %}

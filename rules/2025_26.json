@@ -1,0 +1,12 @@
+{
+  "year": "2025/26",
+  "personal_relief": 1800000,
+  "ordinary_slabs": [
+    {"width": 1000000, "rate": "0.06"},
+    {"width": 500000, "rate": "0.18"},
+    {"width": 500000, "rate": "0.24"},
+    {"width": 500000, "rate": "0.30"},
+    {"width": null, "rate": "0.36"}
+  ],
+  "freelance_rate": "0.15"
+}

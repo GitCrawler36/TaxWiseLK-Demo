@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Audit log · TaxWise LK{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <div><h1>Audit log</h1><p>{{ 'Administrator view of recorded activity across demo accounts.' if is_admin else 'Recorded activity for your demo account.' }}</p></div>
+</header>
+<section class="card">
+  {% if entries %}
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Time (UTC)</th><th scope="col">User ID</th><th scope="col">Action</th><th scope="col">Object ID</th></tr></thead>
+        <tbody>
+          {% for row in entries %}
+            <tr><td>{{ row.timestamp }}</td><td>{{ row.user_id if row.user_id is not none else 'Unknown' }}</td><td>{{ row.action }}</td><td>{{ row.object_id if row.object_id is not none else '—' }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No recorded activity yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
