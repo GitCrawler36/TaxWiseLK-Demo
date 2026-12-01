@@ -1,8 +1,50 @@
 # TaxWise LK
 
-TaxWise LK is a localhost university cybersecurity demo for estimating Sri Lankan personal income tax. It calculates annual liability and reconciles it with tax withheld, compares up to three scenarios, produces a printable report, and explains the figures in plain language. **Estimate only, not tax advice. Use fictional data only.**
+TaxWise LK is a university cybersecurity demo for estimating Sri Lankan personal income tax. It calculates annual liability and reconciles it with tax withheld, compares up to three scenarios, produces a printable report, and explains the figures in plain language. **Estimate only, not tax advice. Use fictional data only.**
 
-## Setup on Windows PowerShell
+## Static browser demo
+
+The static edition is in `docs/`. It opens directly on Assessment and uses plain HTML, CSS, and JavaScript modules. No build or dependency installation is needed. The original Flask edition is still available under the setup instructions below. See [MIGRATION.md](MIGRATION.md) for the port inventory and the original engine test cases.
+
+### Run locally
+
+From the repository root:
+
+```sh
+cd docs
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the static demo at 127.0.0.1:8000](http://127.0.0.1:8000/). Use `python3` if that is the Python command on your system. As an alternative, run `npx serve docs` from the repository root and open the URL it prints. ES modules need an HTTP origin, so opening `index.html` directly via `file://` is unsupported.
+
+Select **Load example** on Assessment, then **Calculate estimate**. The example yields LKR **54,000** liability, **45,000** withheld, and **9,000** balance payable. Ask a question about the result, open **Report** and select **Print or save PDF**, or use **Compare** for up to three alternatives.
+
+### Tests
+
+From the repository root with Node.js 20 or later:
+
+```sh
+node --test
+# or
+npm test
+```
+
+### Publish on GitHub Pages
+
+1. Push the changes to the branch you want to publish, for example `main`.
+2. Open the repository’s **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Select the branch, choose **/docs** as the folder, then click **Save**. Open the URL shown in Pages after deployment.
+
+GitHub Pages availability for private repositories depends on the GitHub plan. [GitHub Pages publishing source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+### Static assumptions and limitations
+
+- The static app uses the same 2025/26 rules and rounding points as Flask. It stores exact cents for calculations and rounds the same outputs to whole rupees. The tax assumptions below apply to both editions.
+- This is shared, unencrypted browser storage for fictional data. It holds calculated assessment snapshots and the latest scenario set for this deployment path. **Delete all my data** clears those records. There is no cross-device sync. Questions stay on the current page.
+- There is no application server, account, session, admin role, encrypted identifier storage, audit log, or AI API call. A real AI integration would keep credentials on a server.
+- The app makes no external requests. Supported browsers cache the local assets on HTTPS or localhost after the first successful load, so the app can also reopen offline. A browser that blocks caching can still use the open page offline. Bump the cache version in `docs/sw.js` when releasing changes to cached files.
+
+## Flask setup on Windows PowerShell
 
 Open PowerShell in the folder containing `app.py`. In the original workspace, this is the `taxwise` folder. Use Python 3.11 or later:
 
@@ -35,11 +77,11 @@ python app.py
 python -m pytest -q
 ```
 
-## Demo walkthrough
+## Flask demo walkthrough
 
 1. Register using a fictional full name such as **Demo Applicant** and an `example.com` address. Use a new demo password with at least 12 characters. Optional fake NIC and TIN values are `000000000V` and `000000000`. Sign in.
 2. Create a **New assessment** for **2025/26**. Enter LKR **2,400,000** in employment income, **300,000** in interest, **30,000** APIT withheld, and **15,000** AIT withheld. The result shows a liability of **54,000**, withholding of **45,000**, and a balance payable of **9,000**.
-3. Under **Ask a question**, enter `Why is there a balance payable, Demo Applicant (000000000V)?`, using the same fictional name as on the account. The offline explanation explains the reconciliation. Open **Security** immediately afterward to see the original and the redacted payload side by side. With `AI_PROVIDER=none`, the payload is prepared locally and the page displays **Offline mode**.
+3. Under **Ask a question**, enter `Why is there a balance payable?` The offline answer explains how the liability and withholding produce the balance.
 4. Under **Compare**, use **2,400,000** employment as the first scenario. Add **1,000,000** freelance income to a second scenario with the same employment income. The estimated liabilities are **36,000** and **186,000**. Add a third scenario with **3,000,000** employment for an estimated liability of **96,000**.
 5. Open **Printable report** from the saved assessment and use your browser’s Print menu to print it or save it as PDF.
 6. Open **Audit log** to see events for your account. Sign out and use the seeded administrator to view the system-wide audit log. Audit entries contain a UTC timestamp, numeric account ID when known, action, and object ID when applicable.

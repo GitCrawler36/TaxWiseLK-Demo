@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>TaxWise LK</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link no-print" href="#main">Skip to content</a>
+  <header class="topbar no-print">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#/assessment"><span class="brand-mark" aria-hidden="true">TW</span>TaxWise LK</a>
+      <nav aria-label="Main navigation">
+        <a href="#/assessment">Assessment</a>
+        <a href="#/results">Results</a>
+        <a href="#/compare">Compare</a>
+        <a href="#/report">Report</a>
+        <a href="#/about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell main" tabindex="-1">
+    <p class="notice"><strong>Estimate only, not tax advice. Demonstration with fictional data.</strong></p>
+    <p id="app-status" class="feedback no-print" role="status" hidden></p>
+    <div id="page" class="page"></div>
+    <noscript><p>Enable JavaScript to use the local tax estimator.</p></noscript>
+  </main>
+  <footer class="shell footer no-print">
+    <p>TaxWise LK · University cybersecurity demo</p>
+    <button type="button" id="delete-data" class="danger">Delete all my data</button>
+  </footer>
+</body>
+</html>

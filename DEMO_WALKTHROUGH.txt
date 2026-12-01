@@ -30,8 +30,8 @@ teammate can run their own copy locally.
   TIN                    000000000
 
 Select Register, enter the values, then sign in with the email and password.
-If that email is already registered on a shared copy, change the email
-to another example.com address and use the new address in step 4.
+If that email is already registered on a shared copy, use another
+example.com address.
 
 3. CREATE AN ASSESSMENT
 
@@ -60,18 +60,15 @@ Select Calculate estimate. Check these figures:
 The slab table shows LKR 900,000 taxed in the first band at 6%. The results
 page also shows a plain-language explanation and the estimate notice.
 
-4. ASK A QUESTION AND CHECK REDACTION
+4. ASK A QUESTION
 
 Paste this into Ask a question and select Get an explanation:
 
-  Why is there a balance payable? Demo Applicant, 000000000V, 000000000, 000 000 0000, demo.applicant@example.com.
+  Why is there a balance payable?
 
 The answer should say that LKR 54,000 was due, LKR 45,000 was withheld,
-and the remaining balance is LKR 9,000. Immediately open Security.
-The page should show Offline mode and the original question. Scroll to the
-end of the redacted payload to find [NAME], [NIC], [TIN], [PHONE], and
-[EMAIL] inside the question data tags. In offline mode the payload is
-prepared locally and the answer comes from the built-in template.
+and the remaining balance is LKR 9,000. In offline mode the answer comes
+from the built-in template.
 
 5. COMPARE THREE SCENARIOS
 
